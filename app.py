@@ -7,6 +7,8 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SECRET_KEY'] = 'cabgo_secret'
 
 db.init_app(app)
+with app.app_context():
+    db.create_all()
 
 # 👉 Replace with your Razorpay keys
 RAZORPAY_KEY_ID = "YOUR_KEY"
