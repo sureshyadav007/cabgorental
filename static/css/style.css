@@ -1,0 +1,22 @@
+.hero{
+  background: linear-gradient(rgba(11,94,215,.8), rgba(11,94,215,.8));
+}
+.highlight{
+  color:#ff8c00;
+  font-weight:bold;
+}
+.whatsapp-float{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25d366;
+  color:white;
+  padding:14px 16px;
+  border-radius:50%;
+  text-decoration:none;
+  font-size:20px;
+  z-index:999;
+}
+.whatsapp-float.second{
+  bottom:80px;
+}
