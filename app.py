@@ -7,8 +7,23 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
 app.config['SECRET_KEY'] = 'cabgo_secret'
 
 db.init_app(app)
+
 with app.app_context():
     db.create_all()
+
+from models import Package
+
+# ✅ Default package auto insert
+with app.app_context():
+    if Package.query.count() == 0:
+        pkg = Package(
+            name="Chardham Yatra",
+            price=34000,
+            duration="10N/11D",
+            is_active=True
+        )
+        db.session.add(pkg)
+        db.session.commit()
 
 # 👉 Replace with your Razorpay keys
 RAZORPAY_KEY_ID = "YOUR_KEY"
